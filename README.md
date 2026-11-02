@@ -1,4 +1,4 @@
-# y-validate 4.7.1
+# y-validate 4.7.2
 
 **y-validate** is a lightweight, dependency-free form validation library built with **Vanilla JavaScript**.
 It validates required fields, email, phone numbers, minimum length and password confirmation, shows the error message right under the field, and works out of the box with **Contact Form 7**.
@@ -19,6 +19,11 @@ It validates required fields, email, phone numbers, minimum length and password 
 - **Customizable** — error colors, sizes and the select2 / checkbox layout are controlled with CSS variables.
 
 ---
+
+## 🆕 What's New in 4.7.2
+
+- **Loader released after Contact Form 7** — `y_hide_loader( form, force )` accepts a second `force` argument that restores the send button even when a Contact Form 7 spinner exists next to it. It is called automatically on every `wpcf7submit` event, so the button never stays stuck in loading mode after an AJAX submit.
+- **Back/forward cache** — the send button is restored when the page is shown again from the bfcache (`pageshow` with `persisted`).
 
 ## 🆕 What's New in 4.7.1
 
@@ -128,5 +133,6 @@ The loader is styled with the `.y-btn-loading` class (spinner color: white).
 
 ## 📝 Changelog
 
+- **4.7.2** — send button loader is released after every Contact Form 7 response (`wpcf7submit`) and on bfcache restore; `y_hide_loader( form, force )`.
 - **4.7.1** — language from `<html lang>` unless the script URL has a `lang` parameter; safer language detection.
 - **4.7** — submit button loader, debounced input validation, `y_blur_after_validate`, `y_hide_loader`.

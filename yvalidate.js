@@ -1,4 +1,4 @@
-/*! y-validate - v4.7.1 - 22/10/2026
+/*! y-validate - v4.7.2 - 02/11/2026
 * By Yuval Ashkenazi
 * https://github.com/yuvalAshkenaz/y-validate */
 
@@ -168,13 +168,13 @@ function y_show_loader(form) {
 }
 
 // Turn off loading mode and return the button to normal mode (for AJAX use)
-function y_hide_loader(form) {
+function y_hide_loader(form, force) {
     const submitBtn = form.querySelector('button[type="submit"].y-has-loader, input[type="submit"].y-has-loader');
     
     if (submitBtn) {
         const hasCf7Spinner = submitBtn.parentElement.querySelector('.wpcf7-spinner');
         
-        if (!hasCf7Spinner) {
+        if (!hasCf7Spinner || force) {
             submitBtn.classList.remove('y-btn-loading');
             submitBtn.removeAttribute('disabled');
         }
@@ -404,5 +404,15 @@ function isIsraeliMobileNumber(field) {
 document.addEventListener('wpcf7submit', function(event) {
     if(event.detail && event.detail.apiResponse){
         event.detail.apiResponse.invalid_fields = [];
+    }
+    y_hide_loader(event.target, true);
+});
+
+// Restore the send button when the page is restored from the back/forward cache
+window.addEventListener('pageshow', function(event) {
+    if (event.persisted) {
+        document.querySelectorAll('form').forEach(function(form) {
+            y_hide_loader(form, true);
+        });
     }
 });
