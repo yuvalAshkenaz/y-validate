@@ -1,4 +1,4 @@
-# y-validate 4.7.2
+# y-validate 4.7.3
 
 **y-validate** is a lightweight, dependency-free form validation library built with **Vanilla JavaScript**.
 It validates required fields, email, phone numbers, minimum length and password confirmation, shows the error message right under the field, and works out of the box with **Contact Form 7**.
@@ -19,6 +19,13 @@ It validates required fields, email, phone numbers, minimum length and password 
 - **Customizable** — error colors, sizes and the select2 / checkbox layout are controlled with CSS variables.
 
 ---
+
+## 🆕 What's New in 4.7.3
+
+- **Validation runs before Contact Form 7** — the `submit` listener is now registered in the capture phase and calls `stopImmediatePropagation()` when the form is invalid. Previously Contact Form 7 handled the submit first, so a form with empty required fields was already sent by AJAX (and stayed in the "submitting" state) before y-validate cancelled the event.
+- **No request for an invalid form** — when a required field is empty, no AJAX request is sent and the send button is not locked in loading mode.
+- Valid forms behave exactly as before: the loader starts and the event continues to the other handlers.
+- **Demo** — `demo.html` and `demo.css` are now standalone and use the same design as the [live demo](https://y-tools.dooble.us/yvalidate/).
 
 ## 🆕 What's New in 4.7.2
 
@@ -133,6 +140,7 @@ The loader is styled with the `.y-btn-loading` class (spinner color: white).
 
 ## 📝 Changelog
 
+- **4.7.3** — validation runs before Contact Form 7 (`submit` listener in the capture phase with `stopImmediatePropagation()` for an invalid form); standalone demo with the new design.
 - **4.7.2** — send button loader is released after every Contact Form 7 response (`wpcf7submit`) and on bfcache restore; `y_hide_loader( form, force )`.
 - **4.7.1** — language from `<html lang>` unless the script URL has a `lang` parameter; safer language detection.
 - **4.7** — submit button loader, debounced input validation, `y_blur_after_validate`, `y_hide_loader`.

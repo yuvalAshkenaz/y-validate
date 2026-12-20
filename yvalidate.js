@@ -1,4 +1,4 @@
-/*! y-validate - v4.7.2 - 02/11/2026
+/*! y-validate - v4.7.3 - 20/12/2026
 * By Yuval Ashkenazi
 * https://github.com/yuvalAshkenaz/y-validate */
 
@@ -146,11 +146,12 @@ document.body.addEventListener('submit', function(e) {
         const valid = y_validate_form(e.target);
         if (!valid) {
             e.preventDefault();
+            e.stopImmediatePropagation();
         } else {
             y_show_loader(e.target);
         }
     }
-});
+}, true);
 
 // Enabling loading mode on the send button
 function y_show_loader(form) {

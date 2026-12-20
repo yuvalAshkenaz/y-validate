@@ -7,9 +7,7 @@
 	
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-
-	<link rel='stylesheet' id='style-css' href='https://y-tools.dooble.us/wp-content/themes/ytools/assets/css/style.css?ver=1.0.0' media='all' />
+	<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
 
 	<link rel="stylesheet" href="demo.css"/>
 </head>
@@ -20,7 +18,7 @@
 </div>
 
 <header>
-	<h1>y-validate <span>v4.7.2</span></h1>
+	<h1>y-validate <span>v4.7.3</span></h1>
 	<p class="translatable" 
 	   data-en="Lightweight & High-Performance Form Validation Library"
 	   data-he="ספריית ולידציה לטפסים קלת-משקל ובעלת ביצועים גבוהים">Lightweight & High-Performance Form Validation Library</p>
@@ -34,7 +32,7 @@
 		<div class="doc-item">
 			<strong class="translatable" data-en="Installation" data-he="התקנה">Installation</strong>
 			<div class="code-block">
-<span class="code-tag">&lt;script</span> <span class="code-attr">src</span>=<span class="code-string">"<a href="<?php echo THEME; ?>/tools/yvalidate/yvalidate.js" class="code-link" download>yvalidate.js?lang=<span id="lang-param">en</span></a>"</span><span class="code-tag">&gt;&lt;/script&gt;</span>
+<span class="code-tag">&lt;script</span> <span class="code-attr">src</span>=<span class="code-string">"<a href="yvalidate.js" class="code-link" download>yvalidate.js?lang=<span id="lang-param">en</span></a>"</span><span class="code-tag">&gt;&lt;/script&gt;</span>
 			</div>
 			<div class="param-desc translatable" 
 				 data-en="The language is taken from the <b>lang</b> attribute of the &lt;html&gt; tag (for example <b>he-IL</b>). Add <b>?lang=en</b> or <b>?lang=he</b> to the script URL to override it."
@@ -132,7 +130,7 @@
 					   data-en-ph="05X-XXXXXXX" data-he-ph="05X-XXXXXXX" placeholder="05X-XXXXXXX">
 			</div>
 
-			<div class="form-group" style="margin-top: 1rem; border-top: 1px dashed var(--border); padding-top: 1rem;">
+			<div class="form-group form-group-divider">
 				<label class="translatable" data-en="Password" data-he="סיסמה">Password</label>
 				<input type="password" name="password" class="required password-confirm" 
 					   data-en-ph="Password" data-he-ph="סיסמה" placeholder="Password">
@@ -172,6 +170,22 @@ document.getElementById('demo-form').addEventListener('submit', function(e) {
 	}
 });
 </script>
-<script id="scripts-js" src="https://y-tools.dooble.us/wp-content/themes/ytools/assets/js/scripts.js?ver=1.0.0"></script>
+<script>
+// Language toggle
+document.getElementById('langToggle').addEventListener('click', function() {
+	const toHe = document.documentElement.getAttribute('lang') === 'en';
+	const lang = toHe ? 'he' : 'en';
+	document.documentElement.setAttribute('lang', lang);
+	document.documentElement.setAttribute('dir', toHe ? 'rtl' : 'ltr');
+	document.querySelectorAll('.translatable').forEach(function(el) {
+		el.innerHTML = el.getAttribute('data-' + lang);
+	});
+	document.querySelectorAll('[data-' + lang + '-ph]').forEach(function(el) {
+		el.setAttribute('placeholder', el.getAttribute('data-' + lang + '-ph'));
+	});
+	document.getElementById('lang-param').textContent = lang;
+	this.textContent = toHe ? 'English' : 'עברית';
+});
+</script>
 </body>
 </html>
